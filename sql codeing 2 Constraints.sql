@@ -1,0 +1,39 @@
+/*SQL Question 1: PRIMARY KEY & FOREIGN KEY*/
+CREATE DATABASE BookStoreDB;
+USE BookStoreDB;
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(100),
+    ISBN VARCHAR(20) UNIQUE
+);
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATE,
+    BookID INT,
+    
+    FOREIGN KEY (BookID) REFERENCES Books(BookID)
+);
+/*SQL Question 2: UNIQUE Constraint*/
+SHOW TABLES;
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(100),
+    ISBN VARCHAR(20) UNIQUE
+);
+INSERT INTO Books VALUES
+(1, 'SQL Basics', 'John Doe', 'ISBN001'),
+(2, 'Learn Python', 'Jane Smith', 'ISBN002');
+
+INSERT INTO Orders VALUES
+(101, '2026-04-19', 1),
+(102, '2026-04-19', 2);
+DROP TABLE Books;
+ALTER TABLE Books
+ADD CONSTRAINT unique_isbn UNIQUE (ISBN);
+/*SQL Question 3: DELETE vs TRUNCATE*/
+DELETE FROM Orders
+WHERE OrderID = 101;
+TRUNCATE TABLE Orders;
+SHOW TABLES;
